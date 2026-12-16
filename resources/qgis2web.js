@@ -4,15 +4,15 @@ var map = new ol.Map({
     renderer: 'canvas',
     layers: layersList,
     view: new ol.View({
-        constrainResolution: false,
-        maxZoom: 20,
-        minZoom: 11,
-        
+         maxZoom: 20, minZoom: 11
     })
 });
 
 //initial view - epsg:3857 coordinates if not "Match project CRS"
-map.getView().fit([-4264729.532455, -1426278.265922, -4263308.295500, -1425440.417268], map.getSize());
+map.getView().fit([-4264779.263495, -1426278.398337, -4263258.563186, -1425440.282401], map.getSize());
+
+//full zooms only
+map.getView().setProperties({constrainResolution: true});
 
 //change cursor
 function pointerOnFeature(evt) {
@@ -153,10 +153,7 @@ var doHover = false;
 function createPopupField(currentFeature, currentFeatureKeys, layer) {
     var popupText = '';
     for (var i = 0; i < currentFeatureKeys.length; i++) {
-        if (currentFeatureKeys[i] != 'geometry' &&
-            currentFeatureKeys[i] != 'layerObject' &&
-            currentFeatureKeys[i] != 'idO' &&
-            currentFeatureKeys[i] != '_mvtLayer_') {
+        if (currentFeatureKeys[i] != 'geometry' && currentFeatureKeys[i] != 'layerObject' && currentFeatureKeys[i] != 'idO') {
             var popupField = '';
             if (layer.get('fieldLabels')[currentFeatureKeys[i]] == "hidden field") {
                 continue;
@@ -1006,19 +1003,16 @@ var bottomAttribution = new ol.control.Attribution({
 });
 map.addControl(bottomAttribution);
 
-map.once('rendercomplete', function() {
-  var bottomAttributionUl = bottomAttribution.element.querySelector('ul');
-  if (bottomAttributionUl) {
-    var layerAttrs = Array.from(bottomAttributionUl.querySelectorAll('li'))
-      .map(function(li) { return li.innerHTML.trim(); }).filter(Boolean);
-    var attribHtml = `
-    <a href="https://github.com/qgis2web/qgis2web">qgis2web</a> &middot;
-    <a href="https://openlayers.org/">OpenLayers</a> &middot;
-    <a href="https://qgis.org/">QGIS</a>`;
-    if (layerAttrs.length > 0) { attribHtml += ' &nbsp;|&nbsp; ' + layerAttrs.join(', '); }
-    bottomAttributionUl.innerHTML = '<li>' + attribHtml + '</li>';
-  }
-});
+var attributionList = document.createElement('li');
+attributionList.innerHTML = `
+	<a href="https://github.com/qgis2web/qgis2web">qgis2web</a> &middot;
+	<a href="https://openlayers.org/">OpenLayers</a> &middot;
+	<a href="https://qgis.org/">QGIS</a>	
+`;
+var bottomAttributionUl = bottomAttribution.element.querySelector('ul');
+if (bottomAttributionUl) {
+  bottomAttribution.element.insertBefore(attributionList, bottomAttributionUl);
+}
 
 
 // Disable "popup on hover" or "highlight on hover" if ol-control mouseover
