@@ -13,9 +13,11 @@ var style_PassarelasemRodovias_28 = function(feature, resolution){
     var labelFill = "#000ad2";
     var bufferColor = "";
     var bufferWidth = 0;
-    var textAlign = "left";
-    var offsetX = 0;
-    var offsetY = 0;
+    var textAlign = 'left';
+    var offsetX = 8;
+    var offsetY = 3;
+    var overflow = false;
+    var repeat = 0;
     var placement = 'line';
     if (feature.get("Numero") !== null) {
         labelText = String(feature.get("Numero"));
@@ -24,7 +26,7 @@ var style_PassarelasemRodovias_28 = function(feature, resolution){
         stroke: new ol.style.Stroke({color: 'rgba(8,0,162,1.0)', lineDash: null, lineCap: 'square', lineJoin: 'bevel', width: 3.268}),
         text: createTextStyle(feature, resolution, labelText, labelFont,
                               labelFill, placement, bufferColor,
-                              bufferWidth)
+                              bufferWidth, textAlign, offsetX, offsetY, overflow, repeat)
     })];
 
     return style;

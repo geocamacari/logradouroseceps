@@ -12,9 +12,11 @@ var style_Localidadesdiversas2023_32 = function(feature, resolution){
     var labelFill = "#ffff00";
     var bufferColor = "";
     var bufferWidth = 0;
-    var textAlign = "center";
-    var offsetX = 15;
-    var offsetY = 10;
+    var textAlign = 'center';
+    var offsetX = 0;
+    var offsetY = -8;
+    var overflow = false;
+    var repeat = 0;
     var feature
 	var value
     var clusteredFeatures = feature.get("features");
@@ -71,7 +73,7 @@ var style_Localidadesdiversas2023_32 = function(feature, resolution){
             displacement: [0, 0],  fill: new ol.style.Fill({color: 'rgba(0,0,0,1.0)'})}),
         text: createTextStyle(feature, resolution, labelText, labelFont,
                               labelFill, placement, bufferColor,
-                              bufferWidth)
+                              bufferWidth, textAlign, offsetX, offsetY, overflow, repeat)
     })];
 
     return style;

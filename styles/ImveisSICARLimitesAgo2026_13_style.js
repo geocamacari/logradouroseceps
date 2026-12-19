@@ -13,9 +13,11 @@ var style_ImveisSICARLimitesAgo2026_13 = function(feature, resolution){
     var labelFill = "#000000";
     var bufferColor = "";
     var bufferWidth = 0;
-    var textAlign = "left";
-    var offsetX = 0;
-    var offsetY = 0;
+    var textAlign = 'left';
+    var offsetX = 8;
+    var offsetY = 3;
+    var overflow = false;
+    var repeat = 0;
     var placement = 'point';
     if (feature.get("cod_imovel") !== null && resolution > 0 && resolution < 4) {
         labelText = String(feature.get("cod_imovel"));
@@ -24,7 +26,7 @@ var style_ImveisSICARLimitesAgo2026_13 = function(feature, resolution){
         stroke: new ol.style.Stroke({color: 'rgba(4,118,0,1.0)', lineDash: [8.74,1.748], lineCap: 'butt', lineJoin: 'miter', width: 1.748}),fill: new ol.style.Fill({color: 'rgba(4,118,0,0.43529411764705883)'}),
         text: createTextStyle(feature, resolution, labelText, labelFont,
                               labelFill, placement, bufferColor,
-                              bufferWidth)
+                              bufferWidth, textAlign, offsetX, offsetY, overflow, repeat)
     })];
 
     return style;

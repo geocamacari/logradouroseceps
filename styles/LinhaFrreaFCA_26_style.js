@@ -13,9 +13,11 @@ var style_LinhaFrreaFCA_26 = function(feature, resolution){
     var labelFill = "#940007";
     var bufferColor = "";
     var bufferWidth = 0;
-    var textAlign = "left";
-    var offsetX = 0;
-    var offsetY = 0;
+    var textAlign = 'left';
+    var offsetX = 8;
+    var offsetY = 3;
+    var overflow = false;
+    var repeat = 0;
     var placement = 'line';
     if (feature.get("nome") !== null) {
         labelText = String(feature.get("nome"));
@@ -24,7 +26,7 @@ var style_LinhaFrreaFCA_26 = function(feature, resolution){
         stroke: new ol.style.Stroke({color: 'rgba(117,2,15,0.7176470588235294)', lineDash: [13.072,6.536], lineCap: 'square', lineJoin: 'bevel', width: 3.268}),
         text: createTextStyle(feature, resolution, labelText, labelFont,
                               labelFill, placement, bufferColor,
-                              bufferWidth)
+                              bufferWidth, textAlign, offsetX, offsetY, overflow, repeat)
     })];
 
     return style;

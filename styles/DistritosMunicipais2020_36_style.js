@@ -13,9 +13,11 @@ var style_DistritosMunicipais2020_36 = function(feature, resolution){
     var labelFill = "#000000";
     var bufferColor = "";
     var bufferWidth = 0;
-    var textAlign = "left";
-    var offsetX = 0;
-    var offsetY = 0;
+    var textAlign = 'center';
+    var offsetX = 0.0;
+    var offsetY = 15.0;
+    var overflow = false;
+    var repeat = 0;
     var placement = 'point';
     if (feature.get("nm_dist") !== null) {
         labelText = String(feature.get("nm_dist"));
@@ -24,7 +26,7 @@ var style_DistritosMunicipais2020_36 = function(feature, resolution){
         stroke: new ol.style.Stroke({color: 'rgba(0,0,0,0.8235294117647058)', lineDash: [12.54,2.508,5.016,2.508,5.016,2.508], lineCap: 'butt', lineJoin: 'miter', width: 2.508}),fill: new ol.style.Fill({color: 'rgba(255,127,0,0.0)'}),
         text: createTextStyle(feature, resolution, labelText, labelFont,
                               labelFill, placement, bufferColor,
-                              bufferWidth)
+                              bufferWidth, textAlign, offsetX, offsetY, overflow, repeat)
     })];
 
     return style;

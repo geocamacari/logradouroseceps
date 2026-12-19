@@ -13,9 +13,11 @@ var style_Bairros_Enderecamento_2022_CNEFE_35 = function(feature, resolution){
     var labelFill = "#940007";
     var bufferColor = "";
     var bufferWidth = 0;
-    var textAlign = "left";
+    var textAlign = 'center';
     var offsetX = 0;
-    var offsetY = 0;
+    var offsetY = -8;
+    var overflow = false;
+    var repeat = 0;
     var placement = 'point';
     if (feature.get("bairros") !== null) {
         labelText = String(feature.get("bairros"));
@@ -24,7 +26,7 @@ var style_Bairros_Enderecamento_2022_CNEFE_35 = function(feature, resolution){
         stroke: new ol.style.Stroke({color: 'rgba(117,2,15,0.7176470588235294)', lineDash: null, lineCap: 'butt', lineJoin: 'miter', width: 2.508}),fill: new ol.style.Fill({color: 'rgba(148,0,7,0.16862745098039217)'}),
         text: createTextStyle(feature, resolution, labelText, labelFont,
                               labelFill, placement, bufferColor,
-                              bufferWidth)
+                              bufferWidth, textAlign, offsetX, offsetY, overflow, repeat)
     })];
 
     return style;

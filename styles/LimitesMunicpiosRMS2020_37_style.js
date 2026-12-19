@@ -13,9 +13,11 @@ var style_LimitesMunicpiosRMS2020_37 = function(feature, resolution){
     var labelFill = "#b2b2b2";
     var bufferColor = "";
     var bufferWidth = 0;
-    var textAlign = "left";
-    var offsetX = 0;
-    var offsetY = 0;
+    var textAlign = 'left';
+    var offsetX = 15.0;
+    var offsetY = -38.0;
+    var overflow = false;
+    var repeat = 0;
     var placement = 'point';
     if (feature.get("NM_MUN") !== null) {
         labelText = String(feature.get("NM_MUN"));
@@ -24,7 +26,7 @@ var style_LimitesMunicpiosRMS2020_37 = function(feature, resolution){
         stroke: new ol.style.Stroke({color: 'rgba(178,178,178,1.0)', lineDash: [8.74,1.748,3.496,1.748], lineCap: 'butt', lineJoin: 'miter', width: 1.748}),fill: new ol.style.Fill({color: 'rgba(0,0,0,0.5098039215686274)'}),
         text: createTextStyle(feature, resolution, labelText, labelFont,
                               labelFill, placement, bufferColor,
-                              bufferWidth)
+                              bufferWidth, textAlign, offsetX, offsetY, overflow, repeat)
     })];
 
     return style;

@@ -13,9 +13,11 @@ var style_ProjetosREFLORACamaari2023_22 = function(feature, resolution){
     var labelFill = "#000000";
     var bufferColor = "";
     var bufferWidth = 0;
-    var textAlign = "left";
-    var offsetX = 0;
-    var offsetY = 0;
+    var textAlign = 'left';
+    var offsetX = 8;
+    var offsetY = 3;
+    var overflow = false;
+    var repeat = 0;
     var placement = 'point';
     if (feature.get("Tipo") !== null) {
         labelText = String(feature.get("Tipo"));
@@ -25,7 +27,7 @@ var style_ProjetosREFLORACamaari2023_22 = function(feature, resolution){
             displacement: [0, 0], stroke: new ol.style.Stroke({color: 'rgba(1,255,5,1.0)', lineDash: null, lineCap: 'butt', lineJoin: 'miter', width: 1.52}), fill: new ol.style.Fill({color: 'rgba(4,118,0,0.5333333333333333)'})}),
         text: createTextStyle(feature, resolution, labelText, labelFont,
                               labelFill, placement, bufferColor,
-                              bufferWidth)
+                              bufferWidth, textAlign, offsetX, offsetY, overflow, repeat)
     })];
 
     return style;

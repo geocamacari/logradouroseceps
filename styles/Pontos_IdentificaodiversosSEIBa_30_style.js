@@ -12,9 +12,11 @@ var style_Pontos_IdentificaodiversosSEIBa_30 = function(feature, resolution){
     var labelFill = "#000ad2";
     var bufferColor = "";
     var bufferWidth = 0;
-    var textAlign = "center";
-    var offsetX = 15;
-    var offsetY = 10;
+    var textAlign = 'left';
+    var offsetX = 8;
+    var offsetY = 3;
+    var overflow = false;
+    var repeat = 0;
     var feature
 	var value
     var clusteredFeatures = feature.get("features");
@@ -71,7 +73,7 @@ var style_Pontos_IdentificaodiversosSEIBa_30 = function(feature, resolution){
             displacement: [0, 0],  fill: new ol.style.Fill({color: 'rgba(0,10,210,1.0)'})}),
         text: createTextStyle(feature, resolution, labelText, labelFont,
                               labelFill, placement, bufferColor,
-                              bufferWidth)
+                              bufferWidth, textAlign, offsetX, offsetY, overflow, repeat)
     })];
 
     return style;
